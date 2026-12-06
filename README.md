@@ -1,71 +1,39 @@
-<div align="center">
+# 📊 K6 Load & Performance Testing — Hub de Leitura
 
-# 📊 K6 Load & Performance Testing
+*Validação de carga e picos de tráfego na API do Hub de Leitura com Grafana k6*
 
-**Validação de disponibilidade, capacidade, estabilidade e limites de APIs com Grafana k6**
+[![Grafana k6](https://img.shields.io/badge/Grafana-k6-7D64FF?style=for-the-badge&logo=k6&logoColor=white)](https://grafana.com/docs/k6/)
+[![JavaScript](https://img.shields.io/badge/JavaScript-ES6%2B-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
+[![QA Engineering](https://img.shields.io/badge/QA-Performance%20Testing-0A84FF?style=for-the-badge)](#%EF%B8%8F-estratégia-de-testes)
 
-[![Grafana k6](https://img.shields.io/badge/Grafana%20k6-Performance-7D64FF?style=for-the-badge&logo=k6&logoColor=white)](https://k6.io/docs/)
-[![JavaScript](https://img.shields.io/badge/JavaScript-ES6+-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](#)
-[![QA Engineering](https://img.shields.io/badge/QA%20Engineering-EBAC%20Study-0A66C2?style=for-the-badge)](#)
-
-[Visão Geral](#-visão-geral) •
-[Trilha Prática](#-trilha-prática) •
-[Cenários de Teste](#-cenários-de-teste) •
-[Autor](#-assinatura--contato)
-
-</div>
+[Visão Geral](#-visão-geral) • [Estratégia de Testes](#%EF%B8%8F-estratégia-de-testes) • [Resultados e Evidências](#-resultados-e-evidências) • [Assinatura & Contato](#%EF%B8%8F-assinatura--contato)
 
 ---
 
 ## 🎯 Visão Geral
 
-Repositório focado em testes de carga e performance com **k6**, cobrindo desde a configuração inicial e métricas até validações com `check()`/`expect()`, `thresholds`, autenticação JWT dinâmica (`geraToken.js`), relatórios HTML e suites em `tests/`.
+Projeto de testes de performance com **k6** aplicado à API do **Hub de Leitura** (`http://localhost:3000/api-docs/`), avaliando estabilidade, throughput e latência na consulta do catálogo de livros sob carga contínua e sob pico de usuários virtuais.
 
 <details>
-<summary><strong>🔌 Endpoints da API Alvo (Clique para expandir)</strong></summary>
+<summary>🔌 Endpoint e Validações da API Alvo (Clique para expandir)</summary>
 
-- `GET /api/health` — Verificação de saúde da aplicação (público)
-- `POST /api/login` — Autenticação com retorno de token JWT
-- `GET /api/books` — Consulta de livros (público)
-- `GET /api/users` — Consulta de usuários (requer token JWT)
+- **Base URL:** `http://localhost:3000` (Swagger UI em `http://localhost:3000/api-docs/`)
+- **Rota testada:** `GET /api/books` (consulta do catálogo de livros)
+- **Validação (`check`):** resposta com `status === 200` (`Status code deve ser 200`)
+- **Ritmo de iteração:** pausa de `1s` (`sleep(1)`) entre requisições de cada VU
 
 </details>
 
 ---
 
-## 🧭 Trilha Prática
+## 🛠️ Estratégia de Testes
 
-- **[passo-1-setup/](passo-1-setup)** — Execução inicial baseada em iterações
-- **[passo-2-metricas/](passo-2-metricas)** — Usuários virtuais (`VUs`) e duração
-- **[passo-3-asserts-limits/](passo-3-asserts-limits)** — `check()`, `expect()` e `thresholds`
-- **[passo-4-token/](passo-4-token)** — Token estático e token dinâmico (`geraToken.js`)
-- **[passo-5-report/](passo-5-report)** — Geração de relatório HTML com dashboard
+- **Load Test (`tests/load-test.js`):** carga constante de **50 VUs** durante **2 minutos** para validar estabilidade, taxa de requisições e latência em operação contínua.
+- **Spike Test (`tests/spike-test.js`):** variação de carga em **4 estágios** (~50s), subindo até **100 VUs** e retornando a `0` VUs para observar o comportamento da API diante de um pico repentino de tráfego e na recuperação.
 
 <details>
-<summary><strong>💻 Como rodar no Windows (PowerShell)</strong></summary>
+<summary>💻 Como rodar no Windows (PowerShell) com Relatório HTML</summary>
 
 ```powershell
-k6 run passo-1-setup/test.js
-k6 run tests/smoke-test.js
-```
-
-</details>
-
----
-
-## 🧪 Cenários de Teste (`tests/`)
-
-- **Smoke Test (`smoke-test.js`):** Checagem rápida de disponibilidade (2 VUs, 10s)
-- **Load Test (`load-test.js`):** Carga esperada de operação (50 VUs, 2min)
-- **Stress Test (`stress-test.js`):** Elevação progressiva até 200 VUs
-- **Spike Test (`spike-test.js`):** Pico repentino de até 400 VUs em 30s
-- **Soak Test (`soak-test.js`):** Estabilidade prolongada (200 VUs por 1h)
-- **Breakpoint Test (`breakpoint-test.js`):** Busca do ponto de ruptura (até 50.000 VUs)
-
----
-
-## ✍️ Assinatura & Contato
-
-Feito com foco em **Qualidade de Software (QA)** e aprendizado contínuo por **Alexandre Luan**.
-
-[![GitHub](https://img.shields.io/badge/GitHub-AlexandreLuan-181717?style=flat-square&logo=github)](https://github.com/AlexandreLuan)
+$env:K6_WEB_DASHBOARD="true"; $env:K6_WEB_DASHBOARD_EXPORT="tests/load-test-report.html"; $env:K6_WEB_DASHBOARD_PERIOD="5s"; k6 run tests/load-test.js
+$env:K6_WEB_DASHBOARD="true"; $env:K6_WEB_DASHBOARD_EXPORT="tests/spike-test-report.html"; $env:K6_WEB_DASHBOARD_PERIOD="5s"; k6 run tests/spike-test.js
