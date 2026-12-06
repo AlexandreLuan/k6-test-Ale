@@ -6,7 +6,7 @@ export const options = {
   // Key configurations for Stress in this section
   executor: 'ramping-arrival-rate', 
   stages: [
-    { duration: '1h', target: 50000 }, // rump-up de 1 até 5000 virtual users em 1 hora
+    { duration: '1h', target: 50000 }, // rump-up de 1 até 50000 virtual users em 1 hora
   ],
 };
 

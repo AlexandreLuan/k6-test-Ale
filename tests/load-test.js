@@ -8,25 +8,11 @@ export const options = {
 }
 
 export default function () {
-
-    const payload = JSON.stringify(
-        {
-            "email": "usuario@teste.com",
-            "password": "user123"
-        }
-    )
-
-    const params = {
-        headers: {
-            'Content-Type' : 'application/json', 
-            'accept' : 'application/json'
-        }
-    }
-
-    let response = http.post(`${BASE_URL}/api/login`, payload, params)
+    let response = http.get(`${BASE_URL}/api/books`)
 
     check(response, {
         'Status code deve ser 200': (r) => r.status === 200
     })
 
+    sleep(1)
 }

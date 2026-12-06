@@ -5,8 +5,8 @@ import { BASE_URL } from '../config.js'
 import { getToken } from '../geraToken.js';
 
 export const options = {
-    vus: 1, // núemro de usuários virtuais
-    duration: '5s' // o tempo de execução do teste, 10 segundos
+    vus: 1, // número de usuários virtuais
+    duration: '5s' // o tempo de execução do teste, 5 segundos
 }
 
 export default function () {

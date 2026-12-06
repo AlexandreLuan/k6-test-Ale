@@ -4,7 +4,7 @@ import { expect } from 'https://jslib.k6.io/k6-testing/0.6.1/index.js';
 import { BASE_URL, TOKEN } from '../config.js'
 
 export const options = {
-    vus: 1, // núemro de usuários virtuais
+    vus: 1, // número de usuários virtuais
     duration: '5s' // o tempo de execução do teste, 10 segundos
 }
 

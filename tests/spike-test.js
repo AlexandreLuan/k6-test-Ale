@@ -3,34 +3,20 @@ import { check, sleep } from 'k6'
 import { BASE_URL } from '../config.js'
 
 export const options = {
-  // Key configurations for Stress in this section
   stages: [
-    { duration: '30s', target: 400 }, // rump-up de 1 até 400 virtual users em 30 segundos
-    { duration: '40s', target: 0 }, // ramp-down de 400 VUs até 0 em 40 segundos.
+    { duration: '10s', target: 10 },
+    { duration: '15s', target: 100 }, // pico de usuários virtuais
+    { duration: '15s', target: 100 }, // manutenção do pico
+    { duration: '10s', target: 0 },   // redução gradual
   ],
 };
 
 export default function () {
-
-    const payload = JSON.stringify(
-        {
-            "email": "usuario@teste.com",
-            "password": "user123"
-        }
-    )
-
-    const params = {
-        headers: {
-            'Content-Type' : 'application/json', 
-            'accept' : 'application/json'
-        }
-    }
-
-    let response = http.post(`${BASE_URL}/api/login`, payload, params)
-    sleep(5)
+    let response = http.get(`${BASE_URL}/api/books`)
 
     check(response, {
         'Status code deve ser 200': (r) => r.status === 200
     })
 
+    sleep(1)
 }
